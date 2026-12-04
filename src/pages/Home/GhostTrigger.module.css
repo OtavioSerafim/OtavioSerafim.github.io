@@ -1,8 +1,11 @@
+/* Fica no padding de baixo do container da landing, à direita, abaixo do
+   rodapé. Não é fixo: assim nunca cobre links ao rolar. O padding-bottom do
+   container (8rem) e o lateral (1.5rem; 3rem a partir de 768px) não têm links.
+   A caixa abre para a esquerda: 160px + 0.5rem + 28px cabe em 375px. */
 .root {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 5;
+  position: absolute;
+  right: 1.5rem;
+  bottom: 3rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -51,6 +54,12 @@
 
 .input:focus {
   border-color: var(--border-hover);
+}
+
+@media (min-width: 768px) {
+  .root {
+    right: 3rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,7 @@ afterEach(() => {
   cleanup()
 })
 
-// jsdom não implementa window.scrollTo (usado por ScrollToTop).
+// jsdom não implementa window.scrollTo (usado pelo App ao trocar de página).
 if (typeof window !== 'undefined') window.scrollTo = () => {}
 
 // jsdom não implementa IntersectionObserver (usado pelo whileInView do Motion).

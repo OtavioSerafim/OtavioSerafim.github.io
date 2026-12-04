@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useNavigate, type NavigateFunction } from 'react-router'
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 import { App } from '../src/App'
 
 const NAME = 'Otávio Serafim de Souza Matos'
@@ -91,4 +91,21 @@ test('navegação rápida ida e volta termina na página certa', async () => {
     await nav.current!('/')
   })
   await expectLanding()
+})
+
+test('rola ao topo quando a saída da página antiga termina, não ao carregar', async () => {
+  const scrollTo = vi.spyOn(window, 'scrollTo')
+  try {
+    const nav = renderAt('/')
+    await expectLanding()
+    expect(scrollTo).not.toHaveBeenCalled()
+    await act(async () => {
+      await nav.current!('/rpg')
+    })
+    await expectRpg()
+    await waitFor(() => expect(scrollTo).toHaveBeenCalledWith(0, 0))
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+  } finally {
+    scrollTo.mockRestore()
+  }
 })

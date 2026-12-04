@@ -13,7 +13,7 @@ test('o <head> tem exatamente um script de tema inline', () => {
   expect(inline).toHaveLength(1)
 })
 
-test.each(['/', '/rpg', '/rpg/', '/xyz', '/rpgx'])('script de tema em %s bate com themeForPath', (pathname) => {
+test.each(['/', '/rpg', '/rpg/', '/RPG', '/Rpg/', '/xyz', '/rpgx'])('script de tema em %s bate com themeForPath', (pathname) => {
   const code = inline[0]!.textContent!
   const fakeDocument = { documentElement: { dataset: {} as Record<string, string> } }
   new Function('document', 'location', code)(fakeDocument, { pathname })
@@ -25,4 +25,8 @@ test('o script de tema vem antes de qualquer folha de estilo', () => {
   const scriptIdx = all.indexOf(inline[0]!)
   const firstStyle = all.findIndex((e) => e.matches('link[rel="stylesheet"], style'))
   expect(scriptIdx).toBeLessThan(firstStyle)
+})
+
+test.each(['/RPG', '/Rpg/'])('%s usa o tema cyberpunk, como o roteador (sem diferenciar maiúsculas)', (pathname) => {
+  expect(themeForPath(pathname)).toBe('cyberpunk')
 })
