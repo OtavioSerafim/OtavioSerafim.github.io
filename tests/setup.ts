@@ -12,3 +12,27 @@ afterEach(() => {
 
 // jsdom não implementa window.scrollTo (usado por ScrollToTop).
 if (typeof window !== 'undefined') window.scrollTo = () => {}
+
+// jsdom não implementa IntersectionObserver (usado pelo whileInView do Motion).
+// O stub informa que todo elemento observado já está visível.
+if (typeof window !== 'undefined' && typeof window.IntersectionObserver === 'undefined') {
+  class StubIntersectionObserver {
+    readonly root = null
+    readonly rootMargin = '0px'
+    readonly thresholds = [0]
+    private readonly callback: IntersectionObserverCallback
+    constructor(callback: IntersectionObserverCallback) {
+      this.callback = callback
+    }
+    observe(target: Element) {
+      const entry = { target, isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry
+      this.callback([entry], this as unknown as IntersectionObserver)
+    }
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  }
+  window.IntersectionObserver = StubIntersectionObserver as unknown as typeof IntersectionObserver
+}

@@ -1,0 +1,101 @@
+/* Layout da landing e primitivas compartilhadas pelas seções.
+   Recria o que o Bootstrap fazia no original: .container py-5 px-4 px-md-5
+   com max-width 900px, mais o padding do body antigo (4rem em cima, 5rem embaixo).
+   py-lg-6 não existe no Bootstrap 5.3, então não tinha efeito. */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 7rem 1.5rem 8rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 3rem;
+  }
+}
+
+/* .mb-5 .pb-2 */
+.section {
+  margin-bottom: 3rem;
+  padding-bottom: 0.5rem;
+}
+
+/* A última seção do original só tinha .mb-5 */
+.sectionLast {
+  margin-bottom: 3rem;
+}
+
+.sectionLabel {
+  margin: 0 0 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* .card .card-glass .border-0 .shadow-none: no original, border-0 e shadow-none
+   (com !important) anulavam a borda e a sombra do card-glass. A borda fica
+   transparente em repouso e acende só no hover/foco. */
+.glass {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.footer {
+  margin-top: 0.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.footerText {
+  font-size: 0.875em;
+  color: var(--text-secondary);
+}
+
+/* Detalhe de fundo: dois brilhos suaves que derivam devagar atrás do conteúdo. */
+.backdrop {
+  position: fixed;
+  inset: -20vmax;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 15%, var(--glow), transparent 32vmax),
+    radial-gradient(circle at 85% 70%, var(--accent-soft), transparent 38vmax);
+  opacity: 0.35;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(6vmax, 4vmax, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
+
+  .glass {
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+}
