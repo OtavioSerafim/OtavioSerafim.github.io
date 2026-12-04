@@ -1,42 +1,41 @@
-/* Fica no padding de baixo do container da landing, à direita, abaixo do
-   rodapé. Não é fixo: assim nunca cobre links ao rolar. O padding-bottom do
-   container (8rem) e o lateral (1.5rem; 3rem a partir de 768px) não têm links.
-   A caixa abre para a esquerda: 160px + 0.5rem + 28px cabe em 375px. */
+/* Fica dentro do rodapé, centralizado abaixo do copyright. Não há links nessa
+   área, então o botão nunca cobre outro alvo de toque. A caixa abre logo abaixo
+   do ícone, também centralizada. */
 .root {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 3rem;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 .button {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--text-muted);
-  opacity: 0.15;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.45;
   cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.button::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: currentColor;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .button:hover,
 .button:focus-visible {
-  opacity: 0.6;
+  color: var(--accent);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--border-hover);
+  outline-offset: 2px;
 }
 
 .input {
@@ -49,6 +48,7 @@
   color: var(--text);
   font: inherit;
   font-size: 0.85rem;
+  text-align: center;
   outline: none;
 }
 
@@ -56,14 +56,13 @@
   border-color: var(--border-hover);
 }
 
-@media (min-width: 768px) {
-  .root {
-    right: 3rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    transform: none;
   }
 }

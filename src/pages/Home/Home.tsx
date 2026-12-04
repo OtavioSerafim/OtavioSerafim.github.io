@@ -25,8 +25,8 @@ export function Home() {
         </main>
         <motion.footer className={styles.footer} data-reveal="" {...footerReveal}>
           <span className={styles.footerText}>© 2026 Otávio Serafim</span>
+          <GhostTrigger />
         </motion.footer>
-        <GhostTrigger />
       </div>
     </PageTransition>
   )

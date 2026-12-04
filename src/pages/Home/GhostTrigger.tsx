@@ -32,6 +32,15 @@ export function GhostTrigger() {
 
   return (
     <div className={styles.root} ref={rootRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className={styles.button}
+        aria-label="Abrir"
+        onClick={() => (open ? close() : setOpen(true))}
+      >
+        <i className="bi bi-incognito" aria-hidden="true" />
+      </button>
       <AnimatePresence>
         {open && (
           <motion.input
@@ -62,13 +71,6 @@ export function GhostTrigger() {
           />
         )}
       </AnimatePresence>
-      <button
-        ref={buttonRef}
-        type="button"
-        className={styles.button}
-        aria-label="Abrir"
-        onClick={() => (open ? close() : setOpen(true))}
-      />
     </div>
   )
 }
