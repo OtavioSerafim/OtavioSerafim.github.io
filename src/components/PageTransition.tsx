@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'motion/react'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
 import type { ReactNode } from 'react'
 import type { ThemeName } from '../routes'
 import { useTheme } from '../theme/useTheme'
@@ -37,8 +37,12 @@ export function PageTransition({
   children: ReactNode
 }) {
   useTheme(theme)
+  // reducedMotion="user" só desliga transform/layout; a opacidade do glitch
+  // continuaria piscando. Com reduced motion, todo variant vira o fade simples.
+  const reduceMotion = useReducedMotion()
+  const active = reduceMotion ? variants.fade : variants[variant]
   return (
-    <motion.main variants={variants[variant]} initial="initial" animate="animate" exit="exit">
+    <motion.main variants={active} initial="initial" animate="animate" exit="exit">
       {children}
     </motion.main>
   )
