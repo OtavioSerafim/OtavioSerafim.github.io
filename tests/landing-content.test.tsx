@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeAll, expect, test } from 'vitest'
 import { App } from '../src/App'
@@ -89,4 +89,13 @@ test('IDs de heading e aria-labelledby preservados', () => {
     expect(section).toContainElement(heading as HTMLElement)
   }
   expect(container.querySelector('header')).toHaveAttribute('aria-label', 'Apresentação')
+})
+
+test('landmarks do original: banner, main e contentinfo, com as seções dentro do main', () => {
+  renderLanding()
+  expect(screen.getByRole('banner', { name: 'Apresentação' })).toBeInTheDocument()
+  expect(screen.getByRole('contentinfo')).toHaveTextContent('© 2026 Otávio Serafim')
+  const main = screen.getByRole('main')
+  expect(main.querySelectorAll('section')).toHaveLength(original.querySelectorAll('main section').length)
+  expect(main.querySelector('header, footer')).toBeNull()
 })

@@ -1,11 +1,12 @@
 import { motion } from 'motion/react'
 import styles from './Hero.module.css'
-import { reveal } from './reveal'
+import { useReveal } from './reveal'
 
 /** Header com foto e texto: empilhados no celular, lado a lado a partir de 768px. */
 export function Hero() {
+  const revealProps = useReveal(1)
   return (
-    <motion.header className={styles.hero} aria-label="Apresentação" data-reveal="" {...reveal(1)}>
+    <motion.header className={styles.hero} aria-label="Apresentação" data-reveal="" {...revealProps}>
       <div className={styles.layout}>
         <div className={styles.photoWrap}>
           <img

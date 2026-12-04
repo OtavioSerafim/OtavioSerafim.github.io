@@ -7,7 +7,7 @@ const TITLE = 'RPG // Em construção'
 export function Rpg() {
   return (
     <PageTransition theme="cyberpunk" variant="glitch">
-      <div className={styles.page}>
+      <main className={styles.page}>
         <span className={styles.tag}>Provisório</span>
         <h1 className={styles.title} data-text={TITLE}>
           {TITLE}
@@ -18,7 +18,7 @@ export function Rpg() {
         <Link to="/" className={styles.back}>
           Voltar
         </Link>
-      </div>
+      </main>
     </PageTransition>
   )
 }

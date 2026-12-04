@@ -12,14 +12,14 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('motion/react', async (importOriginal) => {
   const actual = await importOriginal<typeof import('motion/react')>()
-  function Main(props: Captured & { children?: ReactNode }) {
+  function Div(props: Captured & { children?: ReactNode }) {
     mocks.captured = props
-    return <main>{props.children}</main>
+    return <div>{props.children}</div>
   }
   return {
     ...actual,
     useReducedMotion: () => mocks.reduced,
-    motion: { ...actual.motion, main: Main },
+    motion: { ...actual.motion, div: Div },
   }
 })
 

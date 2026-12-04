@@ -4,23 +4,25 @@ import { About } from './About'
 import { Hero } from './Hero'
 import styles from './Home.module.css'
 import { Repos } from './Repos'
-import { reveal } from './reveal'
+import { useReveal } from './reveal'
 import { Socials } from './Socials'
 import { Tools } from './Tools'
 
-// PageTransition já renderiza o <main>. O header e o footer do original ficam
-// dentro dele, porque um <main> aninhado seria inválido.
+// Mesma estrutura do original: header, main (as seções) e footer como irmãos.
 export function Home() {
+  const footerReveal = useReveal(6)
   return (
     <PageTransition theme="landing" variant="fade">
       <div className={styles.backdrop} aria-hidden="true" />
       <div className={styles.container}>
         <Hero />
-        <About />
-        <Tools />
-        <Repos />
-        <Socials />
-        <motion.footer className={styles.footer} data-reveal="" {...reveal(6)}>
+        <main>
+          <About />
+          <Tools />
+          <Repos />
+          <Socials />
+        </main>
+        <motion.footer className={styles.footer} data-reveal="" {...footerReveal}>
           <span className={styles.footerText}>© 2026 Otávio Serafim</span>
         </motion.footer>
       </div>

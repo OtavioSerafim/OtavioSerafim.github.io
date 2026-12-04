@@ -42,8 +42,8 @@ export function PageTransition({
   const reduceMotion = useReducedMotion()
   const active = reduceMotion ? variants.fade : variants[variant]
   return (
-    <motion.main variants={active} initial="initial" animate="animate" exit="exit">
+    <motion.div variants={active} initial="initial" animate="animate" exit="exit">
       {children}
-    </motion.main>
+    </motion.div>
   )
 }
