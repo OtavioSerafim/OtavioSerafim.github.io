@@ -41,8 +41,10 @@ export function PageTransition({
   // continuaria piscando. Com reduced motion, todo variant vira o fade simples.
   const reduceMotion = useReducedMotion()
   const active = reduceMotion ? variants.fade : variants[variant]
+  // data-reveal: o HTML pré-renderizado começa com opacity:0 (estado initial).
+  // A regra <noscript> do index.html mostra esse wrapper quando não há JavaScript.
   return (
-    <motion.div variants={active} initial="initial" animate="animate" exit="exit">
+    <motion.div data-reveal="" variants={active} initial="initial" animate="animate" exit="exit">
       {children}
     </motion.div>
   )
