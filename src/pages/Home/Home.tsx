@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { PageTransition } from '../../components/PageTransition'
 import { About } from './About'
+import { GhostTrigger } from './GhostTrigger'
 import { Hero } from './Hero'
 import styles from './Home.module.css'
 import { Repos } from './Repos'
@@ -25,6 +26,7 @@ export function Home() {
         <motion.footer className={styles.footer} data-reveal="" {...footerReveal}>
           <span className={styles.footerText}>© 2026 Otávio Serafim</span>
         </motion.footer>
+        <GhostTrigger />
       </div>
     </PageTransition>
   )
