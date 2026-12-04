@@ -35,6 +35,20 @@ test('texto visível idêntico ao original', () => {
   expect(squash(container.textContent)).toBe(squash(original.textContent))
 })
 
+// O teste acima ignora espaços; este pega palavras juntadas ou partidas
+// (ex.: um espaço perdido antes de <strong> numa quebra de linha do JSX).
+const collapse = (s: string | null) => (s ?? '').replace(/\s+/g, ' ').trim()
+const TEXT_SELECTORS = ['h1', 'h2', 'h3', 'p', 'footer span', 'a span'] as const
+
+test('espaços entre palavras idênticos ao original', () => {
+  const container = renderLanding()
+  for (const sel of TEXT_SELECTORS) {
+    const texts = (root: ParentNode) => [...root.querySelectorAll(sel)].map((el) => collapse(el.textContent))
+    expect(texts(original).length, sel).toBeGreaterThan(0)
+    expect(texts(container), sel).toEqual(texts(original))
+  }
+})
+
 test('todos os links do original existem com href, title, aria-label, target e rel iguais', () => {
   const container = renderLanding()
   const rendered = [...container.querySelectorAll('a')].map(linkSignature)
