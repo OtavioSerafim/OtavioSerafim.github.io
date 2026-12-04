@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Tema inicial pela URL, antes dos estilos, para evitar flash de cor errada -->
+  <script>document.documentElement.dataset.theme=/^\/rpg\/?$/.test(location.pathname)?'cyberpunk':'landing'</script>
 
   <!-- SEO primário -->
   <title>Otávio Serafim | Desenvolvedor Back-End · Engenharia de Sistemas UFMG · Belo Horizonte</title>
@@ -91,133 +93,12 @@
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <!-- Fontes do tema cyberpunk (página de RPG) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <!-- Devicon (ícones das linguagens e ferramentas) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <!-- Bootstrap Icons (redes sociais) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <style>
-    :root {
-      --bs-body-font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
-      --bg-deep: #0d1117;
-      --bg-card: rgba(22, 27, 34, 0.6);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(110, 168, 254, 0.5);
-      --accent: #6ea8fe;
-      --accent-hover: #9ec5fe;
-      --text-muted: rgba(255, 255, 255, 0.6);
-    }
-    body {
-      background-color: var(--bg-deep) !important;
-      padding-top: 4rem;
-      padding-bottom: 5rem;
-      color: #e6edf3;
-    }
-    .hero-title { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
-    .hero-subtitle { color: var(--text-muted); font-size: 1.1rem; }
-    /* Fade-in animações */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-in { animation: fadeInUp 0.6s ease-out forwards; }
-    .animate-in-1 { animation-delay: 0.1s; opacity: 0; }
-    .animate-in-2 { animation-delay: 0.2s; opacity: 0; }
-    .animate-in-3 { animation-delay: 0.3s; opacity: 0; }
-    .animate-in-4 { animation-delay: 0.4s; opacity: 0; }
-    .animate-in-5 { animation-delay: 0.5s; opacity: 0; }
-    .animate-in-6 { animation-delay: 0.6s; opacity: 0; }
-    /* Glassmorphism cards */
-    .card-glass {
-      background: var(--bg-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card-glass:hover { border-color: var(--border-hover); box-shadow: 0 0 0 1px var(--border-hover); }
-    .card-repo {
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card-repo:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover) !important;
-      box-shadow: 0 0 0 1px var(--border-hover);
-      color: inherit;
-    }
-    .card-repo .card-title { font-weight: 600; }
-    .section-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-    }
-    .block-icon { color: var(--accent); font-size: 1.25rem; margin-bottom: 0.5rem; }
-    /* Nuvem de tags / grade minimalista */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 0.75rem;
-    }
-    .tool-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      font-size: 0.85rem;
-      padding: 0.6rem 1rem;
-      background: var(--bg-card);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.5rem;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .tool-badge:hover { border-color: var(--border-hover); color: var(--accent); }
-    a.tool-badge { text-decoration: none; color: inherit; }
-    a.tool-badge:hover { color: var(--accent); }
-    .tool-badge i { font-size: 1.2em; }
-    .tool-badge svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
-    .social-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.2rem;
-      border-radius: 0.5rem;
-      text-decoration: none;
-      color: var(--bs-body-color);
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-    }
-    .social-link:hover { color: var(--accent); border-color: var(--border-hover); background: rgba(110, 168, 254, 0.08); }
-    .social-link i { font-size: 1.25rem; }
-    .footer-border { border-color: var(--border-subtle) !important; }
-    /* Foto do hero: portrait 720x1080, responsiva e harmoniosa */
-    .hero-photo-wrap {
-      flex-shrink: 0;
-      margin-bottom: 1.5rem;
-    }
-    .hero-photo {
-      width: 100%;
-      height: auto;
-      max-width: 200px;
-      max-height: 280px;
-      object-fit: cover;
-      object-position: center top;
-      border-radius: 1rem;
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-    @media (min-width: 768px) {
-      .hero-photo-wrap { margin-bottom: 0; margin-right: 2rem; }
-      .hero-photo { max-width: 220px; max-height: 320px; }
-    }
-    @media (min-width: 992px) {
-      .hero-photo { max-width: 240px; max-height: 360px; }
-    }
-  </style>
 </head>
 <body>
   <div id="root"></div>
