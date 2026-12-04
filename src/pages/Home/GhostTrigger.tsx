@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import styles from './GhostTrigger.module.css'
@@ -9,6 +9,8 @@ export function GhostTrigger() {
   const [value, setValue] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const reduced = useReducedMotion()
   const navigate = useNavigate()
 
   const close = () => {
@@ -41,9 +43,10 @@ export function GhostTrigger() {
             autoComplete="off"
             autoFocus
             value={value}
-            initial={{ opacity: 0, width: 0 }}
-            animate={{ opacity: 1, width: 160 }}
-            exit={{ opacity: 0, width: 0 }}
+            style={{ width: 160 }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, width: 0 }}
+            animate={reduced ? { opacity: 1 } : { opacity: 1, width: 160 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, width: 0 }}
             transition={{ duration: 0.2 }}
             onChange={(event) => {
               const next = event.target.value
@@ -51,12 +54,16 @@ export function GhostTrigger() {
               if (matchesSecret(next)) navigate('/rpg')
             }}
             onKeyDown={(event) => {
-              if (event.key === 'Escape') close()
+              if (event.key === 'Escape') {
+                close()
+                buttonRef.current?.focus()
+              }
             }}
           />
         )}
       </AnimatePresence>
       <button
+        ref={buttonRef}
         type="button"
         className={styles.button}
         aria-label="Abrir"

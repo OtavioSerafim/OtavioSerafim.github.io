@@ -106,3 +106,11 @@ test('o botão e a caixa não revelam o segredo', async () => {
     }
   }
 })
+
+test('Esc devolve o foco ao botão', async () => {
+  const user = userEvent.setup()
+  await renderLanding()
+  await openBox(user)
+  await user.keyboard('{Escape}')
+  expect(screen.getByRole('button', { name: 'Abrir' })).toHaveFocus()
+})
